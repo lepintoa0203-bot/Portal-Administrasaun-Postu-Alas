@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Instituisaun – Demo</title>
+  <style>
+    :root{
+      --brand:#0b4aa7; --brand-2:#0f6bdc; --ink:#1a2433; --muted:#6b778c; --bg:#f6f8fb; --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+    /* Header */
+    header{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:40px;height:40px;border-radius:10px;background:#fff1;display:grid;place-items:center;font-weight:700}
+    .brand h1{font-size:20px;margin:0}
+    .search{display:flex;gap:8px}
+    .search input{padding:10px 12px;border:1px solid #ffffff40;border-radius:10px;background:#fff2;color:#fff;min-width:220px}
+    .search input::placeholder{color:#eef}
+    .search button{padding:10px 14px;border:0;border-radius:10px;background:#fff;color:var(--brand);font-weight:600;cursor:pointer}
+
+    /* Nav */
+    nav{background:#fff}
+    .nav{display:flex;gap:6px;overflow:auto}
+    .nav a{padding:12px 14px;border-radius:10px;color:var(--muted);font-weight:600;white-space:nowrap}
+    .nav a.active, .nav a:hover{background:var(--bg);color:var(--brand)}
+
+    /* Hero */
+    .hero{padding:26px 0}
+    .hero .card{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+    .hero .card .left{padding:28px}
+    .hero h2{margin:0 0 10px 0;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+    .badge{display:inline-block;background:#dff1ff;color:#0a549c;font-weight:700;border-radius:999px;padding:6px 12px;margin-bottom:10px}
+
+    /* Cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid #e8ecf2;border-radius:16px;box-shadow:0 2px 10px rgba(20,30,50,.04)}
+    .card h3{margin:0 0 6px 0;font-size:18px}
+    .card .body{padding:16px}
+    .card .foot{padding:12px 16px;border-top:1px solid #eef;display:flex;justify-content:space-between;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid #e5e9f0;background:#fff;cursor:pointer}
+    .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+
+    /* Sections */
+    section{padding:20px 0}
+    section h2{margin:0 0 10px 0}
+    .list{display:grid;gap:10px}
+    .doc{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #e8ecf2;border-radius:12px;background:#fff}
+    .label{font-weight:600}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:30px;padding:18px 0;background:#0c1b33;color:#d6dce6}
+
+    /* Responsive */
+    @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.hero .card{grid-template-columns:1fr}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}.search{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">TL</div>
+        <div>
+          <h1>Portal Instituisaun</h1>
+          <small>Transparénsia · Servisu · Informasaun</small>
+        </div>
+      </div>
+      <form class="search" role="search" onsubmit="return false">
+        <input aria-label="Buka" id="q" placeholder="Buka dokementu, berita, servisu…" />
+        <button type="button" onclick="doSearch()">Buka</button>
+      </form>
+    </div>
+    <nav>
+      <div class="wrap nav" id="nav">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#news">Berita</a>
+        <a href="#docs">Dokumen Publik</a>
+        <a href="#services">Layanan Online</a>
+        <a href="#contact">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="content">
+    <!-- Home -->
+    <section data-page="home">
+      <div class="hero">
+        <div class="card">
+          <div class="left">
+            <span class="badge">Pengumuman</span>
+            <h2>Pendaftaran bantuan sosial buka to’o 30 Agostu 2025</h2>
+            <p>Por favor preenche formuláriu online iha Layanan Online. Servisu deskansa dadeer 08:30–16:30.</p>
+            <div style="margin-top:14px; display:flex; gap:10px">
+              <button class="btn primary" onclick="navigate('#services')">Formuláriu Online</button>
+              <button class="btn" onclick="navigate('#news')">Hare semua berita</button>
+            </div>
+          </div>
+          <div class="right" aria-hidden="true" style="display:grid;place-items:center;padding:18px">
+            <svg width="280" height="160" viewBox="0 0 560 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+              <rect x="10" y="10" width="540" height="300" rx="18" fill="#fff" stroke="#d8e4f5"/>
+              <rect x="28" y="32" width="220" height="20" rx="6" fill="#dff1ff"/>
+              <rect x="28" y="66" width="320" height="12" rx="6" fill="#eaf3fe"/>
+              <rect x="28" y="86" width="280" height="12" rx="6" fill="#eaf3fe"/>
+              <rect x="28" y="106" width="300" height="12" rx="6" fill="#eaf3fe"/>
+              <rect x="28" y="140" width="130" height="36" rx="10" fill="#dff1ff"/>
+              <rect x="168" y="140" width="130" height="36" rx="10" fill="#f1f5ff"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="body">
+            <h3>Berita Terbaru</h3>
+            <p class="muted">Publikasaun semana nee: programa empoderamentu komunidade iha 6 sukus.</p>
+          </div>
+          <div class="foot"><span class="muted">Atualizadu: ohin</span><button class="btn" onclick="navigate('#news')">Lia tan</button></div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>Dokumen Populer</h3>
+            <p class="muted">Plano Estratégiku 2025 · Relatóriu Anual 2024 · Regulamentu Layanan</p>
+          </div>
+          <div class="foot"><span class="muted">PDF/Word</span><button class="btn" onclick="navigate('#docs')">Hare</button></div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>Layanan Cepat</h3>
+            <p class="muted">Reklamasaun Publiku · Pedidu Informasaun · Registrasaun Bantuan</p>
+          </div>
+          <div class="foot"><span class="muted">Online</span><button class="btn" onclick="navigate('#services')">Aksesa</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section data-page="about" hidden>
+      <h2>Tentang Kami</h2>
+      <p class="muted">Nia missão: fó servisu di’ak, transparénsia no participasaun cidadã. Visão: komunidade resiliente no inklusivu.</p>
+      <div class="grid">
+        <div class="card"><div class="body"><h3>Struktura</h3><p>Diretórat, Departamentu Tekniku, Atendimentu Sosial, IT & Transparénsia.</p></div></div>
+        <div class="card"><div class="body"><h3>Nilai</h3><p>Integridade · Servisu publik · Inovasaun · Parceria.</p></div></div>
+        <div class="card"><div class="body"><h3>Kontaktu</h3><p>Email: info@instituisaun.tl · Tel: (+670) 7xxxxxxx</p></div></div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section data-page="news" hidden>
+      <h2>Berita & Pengumuman</h2>
+      <div class="list" id="news-list"></div>
+      <div style="margin-top:12px"><button class="btn" onclick="addNews()">Tambah berita contoh</button></div>
+    </section>
+
+    <!-- Documents -->
+    <section data-page="docs" hidden>
+      <h2>Dokumen Publik</h2>
+      <div class="list" id="doc-list">
+        <div class="doc"><span class="label">Plano Estratégiku 2025</span><a class="btn" href="#" onclick="alert('Demo: link PDF')">Download</a></div>
+        <div class="doc"><span class="label">Relatóriu Anual 2024</span><a class="btn" href="#" onclick="alert('Demo: link PDF')">Download</a></div>
+        <div class="doc"><span class="label">Regulamentu Layanan</span><a class="btn" href="#" onclick="alert('Demo: link DOCX')">Download</a></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section data-page="services" hidden>
+      <h2>Layanan Online</h2>
+      <div class="grid">
+        <div class="card"><div class="body"><h3>Reklamasaun Publiku</h3><p class="muted">Sampaikan isu/keluhan ba instituisun.</p><button class="btn primary" onclick="alert('Demo: buka formuláriu')">Buka Form</button></div></div>
+        <div class="card"><div class="body"><h3>Pedidu Informasaun</h3><p class="muted">Akses dokumen publik sesuai regulamentu.</p><button class="btn primary" onclick="alert('Demo: buka formuláriu')">Buka Form</button></div></div>
+        <div class="card"><div class="body"><h3>Registrasaun Bantuan</h3><p class="muted">Registu programa sustenta komunidade.</p><button class="btn primary" onclick="alert('Demo: buka formuláriu')">Buka Form</button></div></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section data-page="contact" hidden>
+      <h2>Kontak</h2>
+      <p class="muted">Enderesu: Dili, Timor-Leste · Email: info@instituisaun.tl · Tel: (+670) 7xxxxxxx</p>
+      <form onsubmit="event.preventDefault(); alert('Demo: mensajen foo!')" class="card" style="padding:16px">
+        <div style="display:grid; gap:10px">
+          <label> Naran <br><input required placeholder="Naran kompletu" style="width:100%;padding:10px;border:1px solid #ccd6e6;border-radius:10px"></label>
+          <label> Email <br><input type="email" required placeholder="email@exemplu.tl" style="width:100%;padding:10px;border:1px solid #ccd6e6;border-radius:10px"></label>
+          <label> Mensajen <br><textarea required rows="4" placeholder="Hatudu ita nia mensajen…" style="width:100%;padding:10px;border:1px solid #ccd6e6;border-radius:10px"></textarea></label>
+          <div><button class="btn primary" type="submit">Hato’o</button></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2025 Portal Instituisaun · ID Servidor Demo · Versaun 1.0
+    </div>
+  </footer>
+
+  <script>
+    // Simple SPA-style navigation
+    const pages = Array.from(document.querySelectorAll('section[data-page]'))
+    const nav = document.getElementById('nav')
+    function navigate(hash){
+      if(hash) location.hash = hash
+      const target = location.hash.replace('#','') || 'home'
+      pages.forEach(s => s.hidden = s.getAttribute('data-page') !== target)
+      nav.querySelectorAll('a').forEach(a=>{
+        if(a.getAttribute('href') === '#'+target){a.classList.add('active')} else {a.classList.remove('active')}
+      })
+    }
+    window.addEventListener('hashchange', navigate)
+    navigate()
+
+    // Fake search demo
+    function doSearch(){
+      const q = (document.getElementById('q').value||'').toLowerCase()
+      if(!q){alert('Tama liafuan atu buka.');return}
+      if(q.includes('relat')){navigate('#docs')} else if(q.includes('berita')){navigate('#news')} else {alert('Demo: hasil laiha. Tenta “relatóriu” ka “berita”.')}
+    }
+
+    // Dynamic News demo
+    const newsData = [
+      {title:'Programa Treinamentu Fasilitador Suku', date:'2025-08-14', excerpt:'Treinamentu ba 24 fasilitador hodi hatuir M&E.'},
+      {title:'Publikasaun Relatóriu Meio-Semestre', date:'2025-07-30', excerpt:'Dados impaktu servisu sosial ba 6 munisípiu.'},
+      {title:'Inisiativa Transparénsia Dadus', date:'2025-07-10', excerpt:'Portal abre API publik ba dokumentu.'}
+    ]
+    const newsList = document.getElementById('news-list')
+    function renderNews(){
+      newsList.innerHTML = ''
+      newsData.forEach(n => {
+        const row = document.createElement('div')
+        row.className = 'doc'
+        row.innerHTML = `<div><div class="label">${n.title}</div><div class="muted">${n.date}</div><div class="muted">${n.excerpt}</div></div><a class="btn" href="#" onclick="alert('Demo: abre berita')">Lia tan</a>`
+        newsList.appendChild(row)
+      })
+    }
+    renderNews()
+    function addNews(){
+      newsData.unshift({title:'[Contoh] Avisu Importante', date:new Date().toISOString().slice(0,10), excerpt:'Sistema manutenção durante fim-de-semana.'})
+      renderNews()
+    }
+  </script>
+</body>
+</html>
